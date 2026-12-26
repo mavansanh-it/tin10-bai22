@@ -1,0 +1,64 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Tin 10 song ngữ: Bài 22</title>
+<meta name="claude:search" content="Website bài dạy song ngữ Tin học 10, Bài 22 Kiểu dữ liệu danh sách (Python list). Có trò chơi khởi động, phiên âm, lời giảng, ô thử lệnh, câu hỏi nhanh, phiếu học tập và trình chiếu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Noto+Sans:wght@400;500&family=Paytone+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1530);--ink:light-dark(#101a3a,#eef2ff);--soft:light-dark(#eef2ff,#182449);--line:light-dark(#c3cdef,#36467a);--hot:light-dark(#d92a14,#ff7a63);--key:light-dark(#1746c4,#9db7ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif}
+h1,h2,h3{font-family:"Paytone One",Lexend,sans-serif;font-weight:400;line-height:1.15;margin:0}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px}p{margin:0;max-width:66ch}
+.ph{display:block;font:400 15px/1.5 "Noto Sans",sans-serif;opacity:.85}.noph .ph,.nosay .say,[hidden]{display:none!important}
+button{font:500 16px Lexend,sans-serif;color:inherit;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:10px;background:none;cursor:pointer}
+.go{background:#ffd43a;color:#101a3a;border-color:#ffd43a}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;background:#1746c4;color:#fff;display:flex;gap:8px 16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px max(5vw,16px)}.top b{font:22px "Paytone One",sans-serif}.row{display:flex;gap:10px;flex-wrap:wrap}
+.jump{position:sticky;top:60px;z-index:4;background:var(--bg);border-bottom:2px solid var(--line);display:flex;overflow-x:auto;padding:0 max(5vw,16px)}.jump a{flex:none;color:var(--ink);text-decoration:none;padding:11px 14px;font-size:14px}.jump i{color:var(--hot);font-style:normal;font-weight:700}
+section{padding:clamp(32px,4.5vw,68px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:26px}
+.blue{background:light-dark(#1746c4,#17348c);color:#fff;--ink:#fff;--soft:#ffffff1f;--line:#ffffff66;--key:#ffd43a;--hot:#ffd43a}
+.yel{background:light-dark(#ffd43a,#4b3c08);--soft:light-dark(#ffe98f,#665313);--line:light-dark(#8a6b00,#a58c3c);--key:light-dark(#12389f,#ffe07a);--hot:light-dark(#b01c09,#ffb3a4)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px 48px}.box{background:var(--soft);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+pre{margin:0;background:#0a1433;color:#fff;border-radius:12px;padding:14px 18px;font-size:17px;overflow-x:auto}
+.q{border-top:2px solid var(--line);padding:14px 0;display:grid;gap:8px}summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{background:#1746c4;color:#fff;padding:26px max(5vw,16px);font-size:14px}
+.deck{position:fixed;bottom:0;left:0;right:0;z-index:9;background:#0a1433;color:#fff;display:flex;gap:10px;justify-content:center;align-items:center;padding:6px}
+.show section{display:none;min-height:100vh}.show section.on{display:block}.show .jump,.show footer{display:none}
+</style></head><body>
+<header class="top"><b>Tin 10 song ngữ</b><div class="row"><button id="bph" aria-pressed="true">Phiên âm</button><button id="bsay" aria-pressed="true">Lời giảng</button><button class="go" id="bshow">Trình chiếu</button></div></header>
+<nav class="jump" aria-label="Các phần của bài"></nav><main id="app"></main>
+<footer>Nội dung theo sách Tin học 10, bộ Kết nối tri thức với cuộc sống. Các ví dụ và câu chuyện được biên soạn để minh họa.</footer>
+<div class="deck" hidden><button id="prev">Trước</button><span id="pos"></span><button id="next">Tiếp</button><button id="exit">Thoát</button></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const t=(e,i,tag='p')=>`<${tag}>${e}<span class="ph">${i}</span></${tag}>`;
+const say=(e,i,v)=>`<div class="box say"><h3>Lời giảng</h3>${t(e,i)}<p><small>${v}</small></p></div>`;
+const note=(h)=>`<div class="box"><h3>Ghi vở</h3>${h}</div>`;
+const code=c=>`<pre>${c}</pre>`;
+const quiz=a=>a.map(([q,o,k,why])=>`<div class="q" data-k="${k}" data-why="${why}"><b>${q}</b><div class="row">${o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+const S=[
+['khoi-dong','Khởi động',7,'blue',`<h1>Help the robot keep our class list!<span class="ph">/help ðə ˈrəʊbɒt kiːp ˈaʊə klɑːs lɪst/</span></h1><p>Chia lớp thành hai đội. Mỗi đội lần lượt chọn lệnh. Đúng cả 3 câu thì tên bài học hiện ra.</p>`+quiz([
+['Lưu 3 tên vào một biến',['ds = ["An","Bình","Chi"]','ds = "An Bình Chi"'],0,'Danh sách viết trong ngoặc vuông.'],
+['Gọi tên bạn đầu tiên',['ds[1]','ds[0]'],1,'Chỉ số bắt đầu từ 0.'],
+['Thêm bạn Dũng vào cuối',['ds.append("Dũng")','ds + "Dũng"'],0,'append thêm phần tử vào cuối.']])+`<h2 id="ten" hidden>Lesson 22: List data type<span class="ph">Bài 22: Kiểu dữ liệu danh sách</span></h2>`],
+['muc-tieu','Mục tiêu',3,'',t('Good morning everyone! Let’s start our lesson about lists.','/ɡʊd ˈmɔːnɪŋ ˈevriwʌn lets stɑːt ˈaʊə ˈlesn əˈbaʊt lɪsts/','h2')+`<div class="two"><div class="box"><h3>Sau bài học, em có thể</h3><ul><li>Khởi tạo danh sách, truy cập và thay đổi phần tử theo chỉ số.</li><li>Dùng len(), del, phép + và phương thức append().</li><li>Duyệt danh sách bằng vòng lặp for.</li><li>Viết chương trình đơn giản xử lí danh sách.</li></ul></div><div class="box"><h3>Kế hoạch 2 tiết</h3><p>Tiết 1: khởi động, khởi tạo, chỉ số, thay đổi danh sách.</p><p>Tiết 2: duyệt danh sách, append, luyện tập, vận dụng.</p><p>Chuẩn bị: máy chiếu, máy tính cài Python, phiếu học tập.</p></div></div>`],
+['tu-khoa','Từ khóa',5,'yel',`<h2>Key words</h2><div class="two">${[['List','/lɪst/','lit-x-t','danh sách'],['Element','/ˈelɪmənt/','E-li-mần-t','phần tử'],['Index','/ˈɪndeks/','IN-đếch-x','chỉ số'],['Length','/leŋθ/','leng-th','độ dài'],['Append','/əˈpend/','ơ-PEN-đ','thêm vào cuối'],['Traverse','/trəˈvɜːs/','trơ-VƠ-x','duyệt']].map(([w,i,v,m])=>`<div class="box"><h3>${w}</h3><p>${i} · ${v}</p><p>${m}</p><button data-say="${w}">Nghe</button></div>`).join('')}</div>`],
+['khoi-tao','Khởi tạo',10,'',t('1. A list stores many values in order.','/ə lɪst stɔːz ˈmeni ˈvæljuːz ɪn ˈɔːdə/','h2')+`<div class="two">${code('A = [3, 7, 10, 2]\nB = []            # danh sách rỗng\nC = [1, "Tin", 2.5]\nprint(len(A))     # 4\nprint(A[0], A[3]) # 3 2')}${say('How can we store the marks of forty students?','/haʊ kæn wi stɔː ðə mɑːks əv ˈfɔːti ˈstjuːdnts/','Gợi ý trả lời: dùng một danh sách thay cho 40 biến.')}</div>`+note('<p>List là kiểu dữ liệu danh sách, viết trong [ ], các phần tử cách nhau bởi dấu phẩy và có thể khác kiểu.</p><p>Truy cập: A[i], với i từ 0 đến len(A) − 1.</p>')],
+['thay-doi','Thay đổi',15,'blue',t('2. We can change, delete and join.','/wi kæn tʃeɪndʒ dɪˈliːt ænd dʒɔɪn/','h2')+`<div class="two">${code('A = [3, 7, 10, 2]\nA[1] = 5       # [3, 5, 10, 2]\ndel A[2]       # [3, 5, 2]\nA = A + [8, 9] # [3, 5, 2, 8, 9]')}${say('What happens if we print A[5]?','/wɒt ˈhæpənz ɪf wi prɪnt eɪ faɪv/','Trả lời: báo lỗi IndexError vì chỉ số lớn nhất là 4.')}</div>`+note('<p>A[i] = giá_trị: thay đổi phần tử. del A[i]: xóa phần tử. A + B: ghép hai danh sách.</p>')],
+['duyet','Duyệt',15,'',t('3. Visit every element with a for loop.','/ˈvɪzɪt ˈevri ˈelɪmənt wɪð ə fɔː luːp/','h2')+`<div class="two">${code('A = [3, -1, 8, -5, 6]\nS = 0\nfor i in range(len(A)):\n    if A[i] > 0:\n        S = S + A[i]\nprint(S)   # 17')}${say('Which values does i take?','/wɪtʃ ˈvæljuːz dʌz aɪ teɪk/','Trả lời: 0, 1, 2, 3, 4. Cho học sinh lập bảng theo dõi i, A[i], S.')}</div>`+note('<p>Duyệt danh sách: for i in range(len(A)): rồi xử lí A[i].</p>')],
+['append','Append',10,'yel',t('4. Add an element to the end.','/æd ən ˈelɪmənt tu ði end/','h2')+`<div class="two">${code('A = []\nn = int(input("n = "))\nfor i in range(n):\n    x = int(input("Phần tử: "))\n    A.append(x)\nprint(A)')}${say('A list can grow while the program runs.','/ə lɪst kæn ɡrəʊ waɪl ðə ˈprəʊɡræm rʌnz/','Danh sách có thể dài thêm khi chương trình đang chạy.')}</div>`+note('<p>A.append(x): thêm x vào cuối danh sách A, độ dài tăng 1.</p>')],
+['thu-lenh','Thử lệnh',8,'',`<h2>Try the commands</h2><p>Dự đoán kết quả trước, rồi bấm lệnh.</p><pre id="out" aria-live="polite"></pre><div class="row">${['A.append(9)','A[0] = 100','del A[1]','A = A + [1, 2]','Làm lại'].map((c,i)=>`<button data-c="${i}">${c}</button>`).join('')}</div>`],
+['kiem-tra','Luyện tập',7,'blue',`<h2>Quick check</h2>`+quiz([
+['A = [2, 4, 6]. len(A) = ?',['2','3','6'],1,'Có 3 phần tử.'],['A = [2, 4, 6]. A[2] = ?',['4','6','Lỗi'],1,'Chỉ số 2 là phần tử thứ ba.'],['Lệnh nào xóa phần tử đầu?',['del A[0]','del A[1]','A.append(0)'],0,'Chỉ số đầu là 0.'],['range(len(A)) với len(A) = 3 gồm',['1, 2, 3','0, 1, 2','0, 1, 2, 3'],1,'range(3) dừng trước 3.']])],
+['phieu','Phiếu học tập',8,'',`<h2>Student worksheet</h2><div class="two">${[['Cho A = [5, 1, 9]. Viết kết quả sau A.append(4); del A[0].',code('[1, 9, 4]')],['Viết chương trình đếm số chẵn trong danh sách A.',code('d = 0\nfor i in range(len(A)):\n    if A[i] % 2 == 0:\n        d = d + 1\nprint(d)')],['Tìm số lớn nhất của danh sách A khác rỗng.',code('m = A[0]\nfor i in range(len(A)):\n    if A[i] > m:\n        m = A[i]\nprint(m)')]].map(([q,a],i)=>`<div class="box"><h3>Task ${i+1}</h3><p>${q}</p><details><summary>Đáp án</summary>${a}</details></div>`).join('')}</div>`],
+['ve-nha','Về nhà',2,'yel',t('Homework','/ˈhəʊmwɜːk/','h2')+`<p>Nhập điểm của n bạn vào một danh sách, tính điểm trung bình và đếm số bạn đạt từ 8 trở lên.</p>`+t('Thank you. See you next lesson!','/θæŋk juː siː juː nekst ˈlesn/','h3')]];
+$('.jump').innerHTML=S.map(s=>`<a href="#bai-22-${s[0]}">${s[1]} <i>${s[2]}’</i></a>`).join('');
+$('#app').innerHTML=S.map(s=>`<section id="bai-22-${s[0]}" class="${s[3]}"><div class="in">${s[4]}</div></section>`).join('');
+let A,on=0;const run=i=>{let m='';if(i==0)A.push(9);else if(i==1){A.length?A[0]=100:m='IndexError'}else if(i==2){A.length>1?A.splice(1,1):m='IndexError'}else if(i==3)A.push(1,2);else A=[3,7,10];$('#out').textContent=`A = [${A.join(', ')}]\nlen(A) = ${A.length}`+(m&&'\n'+m)};run(4);
+const show=n=>{const s=$$('section');on=Math.max(0,Math.min(n,s.length-1));s.forEach((x,i)=>x.classList.toggle('on',i==on));$('#pos').textContent=`${on+1}/${s.length}`;scrollTo(0,0)};
+const mode=v=>{document.body.classList.toggle('show',v);$('.deck').hidden=!v;if(v)show(0)};
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,q=b.closest('.q');
+if(q){const ok=d.i==q.dataset.k;q.dataset.ok=ok?1:'';q.querySelector('.fb').textContent=ok?'✓ Đúng. '+q.dataset.why:'✗ Chưa đúng, thử lại.';if($$('#bai-22-khoi-dong .q').every(x=>x.dataset.ok))$('#ten').hidden=false}
+if(d.c)run(+d.c);
+if(d.say&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(d.say);u.lang='en-US';speechSynthesis.speak(u)}
+for(const [id,c] of [['bph','noph'],['bsay','nosay']])if(b.id==id)b.setAttribute('aria-pressed',!document.body.classList.toggle(c));
+if(b.id=='bshow')mode(true);if(b.id=='exit')mode(false);if(b.id=='next')show(on+1);if(b.id=='prev')show(on-1)};
+</script></body></html>
